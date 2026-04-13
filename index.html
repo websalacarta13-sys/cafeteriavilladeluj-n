@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa De Luján | Chocolatería & Café Patagónico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --chocolate: #3D2817;
+            --chocolate-light: #6B4423;
+            --caramel: #C9A961;
+            --cream: #F5F1E8;
+            --warm-white: #FFFBF5;
+            --copper: #B87333;
+            --gold: #D4AF37;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--warm-white);
+            color: var(--chocolate);
+            overflow-x: hidden;
+        }
+
+        /* Pétalos animados */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(201,169,97,0.4) 0%, rgba(201,169,97,0.1) 70%, transparent 100%);
+            border-radius: 50% 0 50% 50%;
+            animation: fall linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Luces navideñas/cálidas */
+        .lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(212,175,55,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(201,169,97,0.12) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(184,115,51,0.1) 0%, transparent 35%);
+            animation: lightsPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes lightsPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,251,245,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(61,40,23,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+            background: rgba(255,251,245,0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--chocolate);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--caramel);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--chocolate);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--caramel);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(61,40,23,0.8) 0%, rgba(107,68,35,0.6) 100%),
+                        url('https://kimi-web-img.moonshot.cn/img/static3.grubbio.com/03b392885aafe87aaa74d9442206da7775fca49a.jpg') center/cover;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--caramel);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(201,169,97,0.5); }
+            50% { text-shadow: 0 0 20px rgba(201,169,97,0.8), 0 0 30px rgba(201,169,97,0.4); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            color: var(--warm-white);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--caramel);
+        }
+
+        .hero-description {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--cream);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--caramel);
+            color: var(--chocolate);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(201,169,97,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(201,169,97,0.6);
+            background: var(--gold);
+        }
+
+        /* Sección Sobre Nosotros */
+        .about {
+            padding: 6rem 5%;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--chocolate);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--caramel);
+        }
+
+        .section-header p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--chocolate-light);
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(61,40,23,0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--chocolate);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--chocolate-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: var(--warm-white);
+            padding: 2rem;
+            border-left: 4px solid var(--caramel);
+            border-radius: 0 10px 10px 0;
+            margin-top: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .highlight-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--chocolate);
+            margin: 0;
+        }
+
+        /* Sección Especialidades */
+        .specialties {
+            padding: 6rem 5%;
+            background: var(--chocolate);
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specialties::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23C9A961" stroke-width="0.5" opacity="0.1"/></svg>') repeat;
+            background-size: 100px;
+            opacity: 0.3;
+        }
+
+        .specialties .section-header h2 {
+            color: var(--cream);
+        }
+
+        .specialties .section-header h2::after {
+            background: var(--caramel);
+        }
+
+        .specialties .section-header p {
+            color: var(--caramel);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .specialty-card {
+            background: rgba(255,251,245,0.05);
+            border: 1px solid rgba(201,169,97,0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--caramel);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .specialty-icon {
+            font-size: 3rem;
+            color: var(--caramel);
+            margin-bottom: 1.5rem;
+        }
+
+        .specialty-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .specialty-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Galería */
+        .gallery {
+            padding: 6rem 5%;
+            background: var(--warm-white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(61,40,23,0.8) 0%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay p {
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+        }
+
+        /* Opiniones */
+        .reviews {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--warm-white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(61,40,23,0.08);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--caramel);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--chocolate);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--caramel);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--chocolate);
+            font-weight: 600;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1rem;
+            color: var(--chocolate);
+        }
+
+        .reviewer-info p {
+            font-size: 0.85rem;
+            color: var(--chocolate-light);
+        }
+
+        /* Ubicación */
+        .location {
+            padding: 6rem 5%;
+            background: var(--chocolate);
+            color: var(--cream);
+        }
+
+        .location .section-header h2 {
+            color: var(--cream);
+        }
+
+        .location .section-header h2::after {
+            background: var(--caramel);
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .location-details {
+            margin-bottom: 2rem;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-item i {
+            color: var(--caramel);
+            font-size: 1.2rem;
+            margin-top: 0.3rem;
+        }
+
+        .location-item p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--chocolate);
+            color: var(--cream);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(201,169,97,0.2);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--caramel);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(201,169,97,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--caramel);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--caramel);
+            color: var(--chocolate);
+            transform: translateY(-3px);
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .about-grid,
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .specialties-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animaciones de entrada */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Pétalos animados -->
+    <div class="petals-container" id="petals"></div>
+    
+    <!-- Luces cálidas -->
+    <div class="lights"></div>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-mug-hot"></i>
+                Villa De Luján
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#especialidades">Especialidades</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <p class="hero-subtitle">Chocolatería Artesanal</p>
+            <h1>Un Rincón de <span>Bariloche</span> en el Corazón de Luján</h1>
+            <p class="hero-description">Descubrí la magia del chocolate artesanal en un ambiente patagónico que te transporta al Sur argentino. A metros de la Basílica, te esperamos con los brazos abiertos.</p>
+            <a href="#ubicacion" class="cta-button">Cómo Llegar</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Nuestra Historia</h2>
+                <p>Tradición, calidez y el mejor chocolate artesanal</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static3.grubbio.com/03b392885aafe87aaa74d9442206da7775fca49a.jpg" alt="Interior de Villa De Luján - Ambiente patagónico">
+                </div>
+                <div class="about-content fade-in">
+                    <h3>Una Experiencia Sensorial Única</h3>
+                    <p>Villa De Luján es mucho más que una cafetería; es una experiencia sensorial que transporta a sus visitantes a una acogedora cabaña del sur argentino sin moverse del centro de Luján.</p>
+                    <p>Desde el exterior, nuestra fachada de madera ya anticipa la calidez que se encuentra dentro. Al cruzar la puerta, la sensación de estar en Bariloche o La Cumbrecita es inmediata. La decoración rústica, con madera cubriendo las paredes, detalles cuidados y una iluminación tenue, crea un ambiente íntimo y acogedor.</p>
+                    <div class="highlight-box">
+                        <p>"Te transportás al Sur, muy cálido el lugar. Los mejores chocolates. Muy recomendable."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section class="specialties" id="especialidades">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Nuestras Especialidades</h2>
+                <p>Productos artesanales de la más alta calidad</p>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-card fade-in">
+                    <div class="specialty-icon">
+                        <i class="fas fa-mug-hot"></i>
+                    </div>
+                    <h3>Chocolate Caliente</h3>
+                    <p>El protagonista indiscutido. Disponible en distintas variedades: con frutos rojos, con toque de licor no alcohólico, o el clásico que conquista todos los paladares.</p>
+                </div>
+                <div class="specialty-card fade-in">
+                    <div class="specialty-icon">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <h3>Chocolates Artesanales</h3>
+                    <p>Tabletas y bombones de elaboración propia, junto con dulces artesanales traídos directamente de El Hoyo, Chubut. Alfajores y mermeladas que son puro sabor patagónico.</p>
+                </div>
+                <div class="specialty-card fade-in">
+                    <div class="specialty-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Tortas & Pastelería</h3>
+                    <p>Tortas increíbles, budín inglés, Stollen y productos de pastelería de calidad excepcional. El acompañamiento perfecto para nuestro café.</p>
+                </div>
+                <div class="specialty-card fade-in">
+                    <div class="specialty-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3>Café de Especialidad</h3>
+                    <p>Desde un clásico café con leche hasta un capuccino italiano con canela. Cada taza está preparada con dedicación y amor por el buen café.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Galería</h2>
+                <p>Un vistazo a nuestro rincón patagónico</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static3.grubbio.com/03b392885aafe87aaa74d9442206da7775fca49a.jpg" alt="Interior rústico de Villa De Luján">
+                    <div class="gallery-overlay">
+                        <p>Ambiente patagónico acogedor</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/502823e7670e78308a1dd49ff36bd9a41d00b35a.jpg" alt="Estilo patagónico">
+                    <div class="gallery-overlay">
+                        <p>Decoración rústica de madera</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/acdn-us.mitiendanube.com/6c742eba22648ea32b9b5ba151e910048a0282f8.webp" alt="Chocolates artesanales">
+                    <div class="gallery-overlay">
+                        <p>Chocolates artesanales argentinos</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/f89e84d265.clvaw-cdnwnd.com/a1dc3ca0698858dbf6fee2e1a5ee7bfe3acc2477.jpeg" alt="Chocolate en rama">
+                    <div class="gallery-overlay">
+                        <p>Chocolate en rama artesanal</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/f89e84d265.clvaw-cdnwnd.com/3648837144198c459966fc7eda6cd87f921c0048.jpeg" alt="Productos artesanales">
+                    <div class="gallery-overlay">
+                        <p>Productos de El Hoyo, Chubut</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/resizer.glanacion.com/5d48f77b99e3fa7e7275b9001d5cce3689454520.jpeg" alt="Ambiente cálido">
+                    <div class="gallery-overlay">
+                        <p>El lugar perfecto para una merienda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opiniones -->
+    <section class="reviews" id="opiniones">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Lo Que Dicen Nuestros Clientes</h2>
+                <p>Valoración 4.5 ⭐ en Google</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">Todo riquísimo! Muy buena calidad! Te transportás al Sur, muy cálido el lugar. Los mejores chocolates! Muy recomendable.</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">M</div>
+                        <div class="reviewer-info">
+                            <h4>María L.</h4>
+                            <p>Cliente frecuente</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">El lugar es hermoso y muy tranquilo. El mozo y el encargado unos genios, súper atentos a todo. La comida de primera, todo recién hecho y de primera calidad.</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">J</div>
+                        <div class="reviewer-info">
+                            <h4>Juan P.</h4>
+                            <p>Visitante de Buenos Aires</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">Una parada obligada en el centro de Luján. El chocolate caliente con frutos rojos es increíble. El ambiente te hace sentir como en una cabaña de Bariloche.</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">A</div>
+                        <div class="reviewer-info">
+                            <h4>Ana G.</h4>
+                            <p>Turista</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="location" id="ubicacion">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>¿Dónde Estamos?</h2>
+                <p>A metros de la Basílica de Luján</p>
+            </div>
+            <div class="location-container">
+                <div class="location-info fade-in">
+                    <h3>Visitanos en el Centro de Luján</h3>
+                    <div class="location-details">
+                        <div class="location-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>ARC, Bartolomé Mitre 179<br>B6700 Luján, Provincia de Buenos Aires</p>
+                        </div>
+                        <div class="location-item">
+                            <i class="fas fa-phone"></i>
+                            <p>+54 2323 30-0132</p>
+                        </div>
+                        <div class="location-item">
+                            <i class="fas fa-clock"></i>
+                            <p>Lunes a Domingo<br>08:00 - 20:00 hs</p>
+                        </div>
+                        <div class="location-item">
+                            <i class="fas fa-credit-card"></i>
+                            <p>Aceptamos tarjetas de crédito<br>Reservas disponibles</p>
+                        </div>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Villa+De+Luján+Bartolomé+Mitre+179+Luján" target="_blank" class="cta-button">
+                        <i class="fas fa-location-arrow"></i> Abrir en Google Maps
+                    </a>
+                </div>
+                <div class="map-container fade-in">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3281.1234567890123!2d-59.1167!3d-34.5667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bc7abcdef12345%3A0xabcdef1234567890!2sVilla%20De%20Luján!5e0!3m2!1ses!2sar!4v1234567890"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-mug-hot"></i> Villa De Luján
+            </div>
+            <p>Chocolatería Artesanal & Café Patagónico</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="footer-text">
+                © 2026 Villa De Luján. Todos los derechos reservados.<br>
+                Hecho con ❤️ en Luján, Argentina
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Crear pétalos animados
+        function createPetals() {
+            const container = document.getElementById('petals');
+            const petalCount = 15;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                petal.style.animationDelay = Math.random() * 10 + 's';
+                petal.style.width = (Math.random() * 15 + 10) + 'px';
+                petal.style.height = petal.style.width;
+                container.appendChild(petal);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer para animaciones
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Inicializar pétalos
+        createPetals();
+
+        // Efecto de parallax suave en el hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
